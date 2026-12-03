@@ -7,6 +7,7 @@ interface Project {
   description: string;
   technologies: string[];
   demoLink: string;
+  officialLink?: string;
   logo: string;
   status: 'Terminado' | 'En desarrollo';
   date: string;
@@ -26,9 +27,10 @@ const ProyectoSection: React.FC = () => {
   const projects: Project[] = [
     {
       title: "MovidaDeportivaTV",
-      description: "Plataforma dedicada al deporte y transmisiones en vivo desarrollada con React, Tailwind CSS y Framer Motion. Proyecto del ciclo DAW en colaboración con Monlau Formación Profesional, donde actúo como coordinador de proyecto. Actualmente en desarrollo activo para crear una completa plataforma de streaming deportivo con contenido actualizado y eventos en vivo. Publicada mediante IONOS con dominio personalizado.",
-      technologies: ["React", "Tailwind CSS", "Framer Motion", "IONOS"],
+      description: "Plataforma dedicada al deporte y transmisiones en vivo desarrollada con Next.js, React, Tailwind CSS y Framer Motion. Proyecto del ciclo DAW en colaboración con Monlau Formación Profesional, donde actúo como coordinador de proyecto. Incluye la demo de la página web estática y la web oficial de Movida Deportiva ya publicada y en uso, alojada en Hostinger con dominio personalizado y utilizando Cloudflare Stream para la retransmisión de los directos, ofreciendo contenido actualizado y eventos en vivo.",
+      technologies: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Hostinger", "Cloudflare Stream"],
       demoLink: "https://movida-deportiva-tv.vercel.app/",
+      officialLink: "https://www.movidadeportivatv.com/",
       logo: "/logo_movidaDeportiva.png",
       status: "En desarrollo",
       date: "2025 - Actualidad",
@@ -482,13 +484,49 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, isExpanded, onClick 
                 </div>
               </motion.div>
 
-              {/* Demo button with enhanced design */}
+              {/* Demo & Official Web buttons with enhanced design */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
-                className="pl-0 sm:pl-7 pt-4"
+                className="pl-0 sm:pl-7 pt-4 flex flex-col sm:flex-row flex-wrap gap-4"
               >
+                {project.officialLink && (
+                  <motion.a
+                    href={project.officialLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 rounded-xl bg-gradient-to-r from-[#10b981] to-[#059669] text-white font-bold text-lg shadow-2xl shadow-emerald-500/40 relative overflow-hidden group border-2 border-[#34d399]/50 w-full sm:w-auto"
+                    whileHover={{ 
+                      scale: 1.05, 
+                      boxShadow: "0 25px 50px -10px rgba(16, 185, 129, 0.6)"
+                    }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <motion.div
+                      className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/40 to-white/0"
+                      initial={{ x: '-100%' }}
+                      whileHover={{ x: '100%' }}
+                      transition={{ duration: 0.6 }}
+                    />
+                    <svg className="w-6 h-6 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                    </svg>
+                    <span className="relative z-10">Ver Web Oficial</span>
+                    <motion.svg 
+                      className="w-5 h-5 relative z-10" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      viewBox="0 0 24 24"
+                      animate={{ x: [0, 5, 0] }}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </motion.svg>
+                  </motion.a>
+                )}
+
                 <motion.a
                   href={project.demoLink}
                   target="_blank"
@@ -513,7 +551,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, isExpanded, onClick 
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                   </svg>
-                  <span className="relative z-10">Ver Demo en Vivo</span>
+                  <span className="relative z-10">{project.officialLink ? "Ver Demo Estática" : "Ver Demo en Vivo"}</span>
                   <motion.svg 
                     className="w-5 h-5 relative z-10" 
                     fill="none" 
